@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Кото-метеостанція Arduino 🐾</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+ <div id="cat-bg-layer" aria-hidden="true">
+  <button type="button" class="bg-cat cat-1" title="Погладити котика">
+    <img src="cat1.png" alt="">
+  </button>
+  <button type="button" class="bg-cat cat-2 bg-cat--static" tabindex="-1">
+    <img src="cat2.png" alt="">
+  </button>
+  <button type="button" class="bg-cat cat-3" title="Муррр">
+    <img src="cat3.png" alt="">
+  </button>
+  <button type="button" class="bg-cat cat-4 bg-cat--static" tabindex="-1">
+    <img src="cat4.png" alt="">
+  </button>
+</div>
+
+  <!-- 1. Шапка зі статусом станції та кнопками авторизації -->
+  <header class="header">
+    <div class="container header-content">
+      <div class="logo-block">
+        <h1>🐱 Кото-метеостанція Arduino</h1>
+        <span id="station-status" class="status offline">Офлайн</span>
+      </div>
+
+      <div class="auth-controls">
+        <span id="user-greeting" class="hidden"></span>
+        <button id="open-auth-btn" class="btn btn-primary">Мяу-вхід / Реєстрація</button>
+        <button id="logout-btn" class="btn btn-outline hidden">Вийти</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- 2. Модальне вікно / блок форм входу та реєстрації -->
+    <section id="auth-modal" class="modal hidden">
+      <div class="modal-content">
+        <button id="close-auth-btn" class="close-btn" aria-label="Закрити">&times;</button>
+
+        <div class="auth-tabs">
+          <button id="tab-login" class="tab-btn active">Вхід</button>
+          <button id="tab-register" class="tab-btn">Реєстрація</button>
+        </div>
+
+        <!-- Форма логіну -->
+        <form id="login-form" class="auth-form">
+          <h2>Вхід для котиків 🐾</h2>
+          <div class="form-group">
+            <label for="login-email">Email або логін</label>
+            <input type="text" id="login-email" required placeholder="cat@example.com">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Пароль</label>
+            <input type="password" id="login-password" required placeholder="••••••••">
+          </div>
+          <p id="login-error" class="error-msg hidden"></p>
+          <button type="submit" class="btn btn-primary full-width">Увійти</button>
+        </form>
+
+        <!-- Форма реєстрації -->
+        <form id="register-form" class="auth-form hidden">
+          <h2>Новий пухнастий акаунт 🐱</h2>
+          <div class="form-group">
+            <label for="reg-username">Ім'я користувача</label>
+            <input type="text" id="reg-username" required placeholder="Yasia">
+          </div>
+          <div class="form-group">
+            <label for="reg-email">Email</label>
+            <input type="email" id="reg-email" required placeholder="cat@example.com">
+          </div>
+          <div class="form-group">
+            <label for="reg-password">Пароль</label>
+            <input type="password" id="reg-password" required minlength="6" placeholder="Мінімум 6 символів">
+          </div>
+          <p id="register-error" class="error-msg hidden"></p>
+          <button type="submit" class="btn btn-primary full-width">Зареєструватися</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- 3. Показники з Arduino та Погода на вулиці -->
+    <section class="dashboard-grid">
+      <div class="card">
+        <h3>🌡 Тепло для котика (дім)</h3>
+        <p class="metric"><span id="temp-val">--</span> °C</p>
+        <small class="update-time">Оновлено: <span id="last-updated">--:--:--</span></small>
+      </div>
+
+      <div class="card">
+        <h3>💧 Вологість носика</h3>
+        <p class="metric"><span id="hum-val">--</span> %</p>
+      </div>
+
+      <div class="card">
+        <h3>☀️ Сонячний зайчик</h3>
+        <p class="metric"><span id="light-val">--</span> %</p>
+      </div>
+
+      <div class="card external-weather">
+        <h3>🪟 Погода за віконцем</h3>
+        <p class="metric"><span id="ext-temp">--</span> °C</p>
+        <p id="ext-desc" class="weather-desc">Завантаження...</p>
+      </div>
+    </section>
+
+    <!-- 4. Захищена панель керування пристроєм (прихована від гостей, слот для Учасника 4) -->
+    <section id="auth-only-section" class="card control-section hidden">
+      <h2>🧶 Панель керування Arduino</h2>
+      <div id="control-panel-slot">
+        <p class="placeholder-text">Модуль керування підключається...</p>
+      </div>
+    </section>
+
+    <!-- 5. Слот під графік історії (для Учасника 4) -->
+    <section class="card chart-section">
+      <h2>🐾 Історія муркотіння датчиків</h2>
+      <div id="chart-slot" class="chart-wrapper">
+        <canvas id="sensorChart"></canvas>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="app.js"></script>
+  <script src="control.js"></script>
+  <script src="charts.js"></script>
+</body>
+</html>

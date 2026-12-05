@@ -30,7 +30,7 @@ const registerError = document.getElementById('register-error');
 // ==========================================
 
 function updateAuthUI() {
-  const token = localStorage.getItem('jwt_token');
+  const token = localStorage.getItem('token');
   const username = localStorage.getItem('username');
 
   if (token) {
@@ -88,7 +88,7 @@ loginForm.addEventListener('submit', async (e) => {
     const data = await res.json();
     if (!res.ok) throw new Error(data.message || 'Помилка входу');
 
-    localStorage.setItem('jwt_token', data.token);
+    localStorage.setItem('token', data.token);
     if (data.username) localStorage.setItem('username', data.username);
 
     authModal.classList.add('hidden');
@@ -121,7 +121,7 @@ registerForm.addEventListener('submit', async (e) => {
 
     // Якщо бекенд одразу повертає токен після реєстрації — авторизуємо користувача
     if (data.token) {
-      localStorage.setItem('jwt_token', data.token);
+      localStorage.setItem('token', data.token);
       localStorage.setItem('username', username);
       authModal.classList.add('hidden');
       updateAuthUI();
@@ -138,7 +138,7 @@ registerForm.addEventListener('submit', async (e) => {
 
 // Вихід з акаунта
 logoutBtn.addEventListener('click', () => {
-  localStorage.removeItem('jwt_token');
+  localStorage.removeItem('token');
   localStorage.removeItem('username');
   updateAuthUI();
 });

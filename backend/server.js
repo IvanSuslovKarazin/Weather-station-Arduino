@@ -18,9 +18,8 @@ app.use(cors());
 app.use(express.json());
 
 // Проверка работоспособности сервера
-app.get('/', (req, res) => {
-  res.json({ status: 'OK', message: 'Weather Station Backend is running!' });
-});
+const path = require('path');
+app.use(express.static(path.join(__dirname, '..', 'frontend')));
 
 // ==========================================
 // ШАГ 4: АВТОРИЗАЦИЯ И БЕЗОПАСНОСТЬ (JWT)

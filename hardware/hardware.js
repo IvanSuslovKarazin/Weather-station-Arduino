@@ -3,7 +3,7 @@ const { ReadlineParser } = require('@serialport/parser-readline');
 const axios = require('axios');
 
 const SERIAL_PATH = process.env.SERIAL_PORT || 'COM5'; //  порт з Arduino IDE
-const API_URL = process.env.API_URL || 'http://localhost:3000'; //- базова адреса бекенд-сервера
+const API_URL = process.env.API_URL || 'https://weather-station-arduino.onrender.com'; //- базова адреса бекенд-сервера
 
 const port = new SerialPort({
   path: SERIAL_PATH,
@@ -65,7 +65,7 @@ async function syncDeviceCommands() {
 
   try {
     const response = await axios.post(
-      `${API_URL}/api/weather/commands`,
+      `${API_URL}/api/device/commands`,
       {
         currentState: lastCommands,
       },
